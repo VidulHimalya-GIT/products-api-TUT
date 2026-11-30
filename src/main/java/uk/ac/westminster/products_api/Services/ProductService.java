@@ -2,13 +2,13 @@ package uk.ac.westminster.products_api.Services;
 
 
 import org.springframework.stereotype.Service;
+import uk.ac.westminster.products_api.Exceptions.ProductNotFoundException;
 import uk.ac.westminster.products_api.Model.DigitalProduct;
 import uk.ac.westminster.products_api.Model.PhysicalProduct;
 import uk.ac.westminster.products_api.Model.Product;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class ProductService {
@@ -29,13 +29,15 @@ public class ProductService {
         return product;
     }
 
-    public Optional<Product> getProductById(Long id){
+    public Product getProductById(Long id){
         return products.stream()
                 .filter(p -> p.getId().equals(id))
-                .findFirst();
+                .findFirst()
+                .orElseThrow(() -> new ProductNotFoundException(id));
     }
 
     public void deleteProduct(Long id){
+        getProductById(id); // 404 if it is not there
         products.removeIf(p -> p.getId().equals(id));
     }
 
