@@ -1,6 +1,5 @@
 package uk.ac.westminster.products_api.Controllers;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import uk.ac.westminster.products_api.Model.DigitalProduct;
@@ -14,8 +13,11 @@ import java.util.List;
 @RequestMapping("/products")
 public class ProductController {
 
-    @Autowired
-    private ProductService productService;
+    private final ProductService productService;
+
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
 
     @GetMapping("/getAllProducts")
     public List<Product> getAllProducts() {

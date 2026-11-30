@@ -1,11 +1,9 @@
 package uk.ac.westminster.products_api.Services;
 
-
 import org.springframework.stereotype.Service;
 import uk.ac.westminster.products_api.Exceptions.ProductNotFoundException;
-import uk.ac.westminster.products_api.Model.DigitalProduct;
-import uk.ac.westminster.products_api.Model.PhysicalProduct;
 import uk.ac.westminster.products_api.Model.Product;
+import uk.ac.westminster.products_api.Repositories.ProductRepository;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,47 +11,43 @@ import java.util.List;
 @Service
 public class ProductService {
 
-    private List<Product> products = new ArrayList<>();
-    private Long nextId = 1L;
+    private final ProductRepository repository;
 
-    public ProductService() {
-        addProduct(new DigitalProduct(null, "Clean Code (E-book)", 29.99, "/downloads/clean-code.pdf", 4.2));
-        addProduct(new PhysicalProduct(null, "27-inch Monitor", 249.99, "61cm x 41cm x 18cm", 5.4));
+    public ProductService(ProductRepository repository) {
+        this.repository = repository;
     }
 
-    public List<Product> getAllProducts() {return products;}
+    public List<Product> getAllProducts() {
+        return repository.findAll();
+    }
 
     public Product addProduct(Product product) {
-        product.setId(nextId++);
-        products.add(product);
-        return product;
+        // A client-sent id would overwrite an existing product, so the repository always assigns it.
+        product.setId(null);
+        return repository.save(product);
     }
 
-    public Product getProductById(Long id){
-        return products.stream()
-                .filter(p -> p.getId().equals(id))
-                .findFirst()
+    public Product getProductById(Long id) {
+        return repository.findById(id)
                 .orElseThrow(() -> new ProductNotFoundException(id));
     }
 
-    public void deleteProduct(Long id){
+    public void deleteProduct(Long id) {
         getProductById(id); // 404 if it is not there
-        products.removeIf(p -> p.getId().equals(id));
+        repository.delete(id);
     }
 
     public List<String> getAllSummaries() {
         List<String> summaries = new ArrayList<>();
-        for (Product p : products) {
+        for (Product p : repository.findAll()) {
             summaries.add(p.getSummary());
         }
         return summaries;
     }
 
-    public List<Product> findByName(String name){
-        return products.stream()
+    public List<Product> findByName(String name) {
+        return repository.findAll().stream()
                 .filter(p -> p.getName().contains(name))
                 .toList();
     }
-
-
 }
