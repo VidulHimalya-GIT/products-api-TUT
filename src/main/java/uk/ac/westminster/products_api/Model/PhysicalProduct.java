@@ -4,9 +4,13 @@
 
 package uk.ac.westminster.products_api.Model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class PhysicalProduct extends Product implements Discountable {
     private double weightKg;
     private String dimensions;
+    // Only applyDiscount may change this; a client-sent value is ignored.
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private double discountedPrice;
 
 

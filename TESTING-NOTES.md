@@ -6,4 +6,4 @@
 
 The repository is mocked in `ProductServiceTest`, so a failure there points to the logic in `ProductService` rather than to storage.
 
-A JaCoCo run with 20 passing tests covered 19 of 19 lines in `ProductService` and 13 of 14 in `InMemoryProductRepository`, while `ProductController`, `GlobalExceptionHandler` and the `PhysicalProduct` discount cap are not directly tested.
+A JaCoCo run with 21 passing tests covered 19 of 19 lines in `ProductService` and 13 of 14 in `InMemoryProductRepository`, while `ProductController`, `GlobalExceptionHandler` and the `PhysicalProduct` discount cap are not directly tested.

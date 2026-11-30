@@ -1,8 +1,12 @@
 package uk.ac.westminster.products_api.Model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class DigitalProduct extends Product implements Discountable {
     private String downloadUrl;
     private double fileSizeMB;
+    // Only applyDiscount may change this; a client-sent value is ignored.
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private double discountedPrice;
 
     public DigitalProduct(){}

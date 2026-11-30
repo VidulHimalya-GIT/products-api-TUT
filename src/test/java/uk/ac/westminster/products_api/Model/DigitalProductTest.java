@@ -21,6 +21,12 @@ class DigitalProductTest {
     }
 
     @Test
+    void shouldRejectNegativePriceInConstructor() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new DigitalProduct(1L, "E-book", -1, "/dl/1", 4.2));
+    }
+
+    @Test
     void shouldApplyTenPercentDiscount() {
         ebook.applyDiscount(0.10);
 
