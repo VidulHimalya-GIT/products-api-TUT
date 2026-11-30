@@ -4,15 +4,34 @@
 
 package uk.ac.westminster.products_api.Model;
 
-public class PhysicalProduct extends Product{
+public class PhysicalProduct extends Product implements Discountable {
     private double weightKg;
     private String dimensions;
+    private double discountedPrice;
 
 
     public PhysicalProduct(Long id, String name, double price,String dimensions,double weightKg) {
         super(id, name, price);
         this.dimensions = dimensions;
         this.weightKg = weightKg;
+        this.discountedPrice = price;
+    }
+
+    @Override
+    public String getSummary() {
+        return "Physical: " + getName() + " | Weight: " + weightKg + " kg";
+    }
+
+    @Override
+    public void applyDiscount(double rate) {
+        // Shipping is never discounted, so the rate is capped at 20%.
+        double capped = Math.min(rate, 0.20);
+        this.discountedPrice = getPrice() * (1 - capped);
+    }
+
+    @Override
+    public double getDiscountedPrice() {
+        return discountedPrice;
     }
 
     public PhysicalProduct() {}

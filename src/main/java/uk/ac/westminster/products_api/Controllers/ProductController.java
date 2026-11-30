@@ -27,7 +27,8 @@ public class ProductController {
     }
 
     @PostMapping("/addProduct")
-    public Product addProduct(@RequestBody Product product){
+    // Product is abstract, so Jackson needs a concrete type to build.
+    public Product addProduct(@RequestBody DigitalProduct product){
         return productService.addProduct(product);
     }
 
@@ -39,6 +40,11 @@ public class ProductController {
 
     @DeleteMapping("/deleteProduct/{id}")
     public void deleteProduct(@PathVariable Long id){productService.deleteProduct(id);}
+
+    @GetMapping("/summaries")
+    public List<String> getSummaries(){
+        return productService.getAllSummaries();
+    }
 
     @GetMapping("/search/{name}")
     public List<Product> findByName(@PathVariable String name){

@@ -3,6 +3,7 @@ package uk.ac.westminster.products_api.Services;
 
 import org.springframework.stereotype.Service;
 import uk.ac.westminster.products_api.Model.DigitalProduct;
+import uk.ac.westminster.products_api.Model.PhysicalProduct;
 import uk.ac.westminster.products_api.Model.Product;
 
 import java.util.ArrayList;
@@ -14,6 +15,11 @@ public class ProductService {
 
     private List<Product> products = new ArrayList<>();
     private Long nextId = 1L;
+
+    public ProductService() {
+        addProduct(new DigitalProduct(null, "Clean Code (E-book)", 29.99, "/downloads/clean-code.pdf", 4.2));
+        addProduct(new PhysicalProduct(null, "27-inch Monitor", 249.99, "61cm x 41cm x 18cm", 5.4));
+    }
 
     public List<Product> getAllProducts() {return products;}
 
@@ -31,6 +37,14 @@ public class ProductService {
 
     public void deleteProduct(Long id){
         products.removeIf(p -> p.getId().equals(id));
+    }
+
+    public List<String> getAllSummaries() {
+        List<String> summaries = new ArrayList<>();
+        for (Product p : products) {
+            summaries.add(p.getSummary());
+        }
+        return summaries;
     }
 
     public List<Product> findByName(String name){
