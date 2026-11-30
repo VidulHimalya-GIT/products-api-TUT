@@ -32,7 +32,7 @@ public class ProductController {
         return productService.getProductById(id);
     }
 
-    @Operation(summary = "Add a digital product", description = "Creates a digital product and returns it with status 201. Responds 400 for invalid JSON or a negative price.")
+    @Operation(summary = "Add a digital product", description = "Creates a digital product and returns it with status 201. Responds 400 if the body is invalid, a number field is missing or the price is negative.")
     @PostMapping("/addProduct")
     @ResponseStatus(HttpStatus.CREATED)
     // Product is abstract, so Jackson needs a concrete type to build.
@@ -40,12 +40,12 @@ public class ProductController {
         return productService.addProduct(product);
     }
 
-    @Operation(summary = "Create a digital product", description = "Returns the saved product with status 201. Responds 400 for invalid JSON or a negative price.")
+    @Operation(summary = "Create a digital product", description = "Returns the saved product with status 201. Responds 400 if the body is invalid, a number field is missing or the price is negative.")
     @PostMapping("/addDigitalProduct")
     @ResponseStatus(HttpStatus.CREATED)
     public Product addDigitalProduct(@RequestBody DigitalProduct product){return productService.addProduct(product);}
 
-    @Operation(summary = "Create a physical product", description = "Returns the saved product with status 201. Responds 400 for invalid JSON or a negative price.")
+    @Operation(summary = "Create a physical product", description = "Returns the saved product with status 201. Responds 400 if the body is invalid, a number field is missing or the price is negative.")
     @PostMapping("/addPhysicalProduct")
     @ResponseStatus(HttpStatus.CREATED)
     public Product addPhysicalProduct(@RequestBody PhysicalProduct product){return productService.addProduct(product);}
